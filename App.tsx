@@ -26,7 +26,7 @@ export default function App() {
       <SplashScreen />
     ) : ( 
     <NavigationContainer>
-      <TabNavigator />
+      <TabNavigator/>
     </NavigationContainer>
   ))
 }

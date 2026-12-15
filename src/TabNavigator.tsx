@@ -1,12 +1,32 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import {createNativeStackNavigator} from '@react-navigation/native-stack';
+import { RootStackParamList } from './screems/navigation/ClassesStack';
+
 
 import HomeScreen from './screems/HomeScreen';
 import ProfileScreen from './screems/ProfileScreen';
 import SettingsScreen from './screems/SettingsScreen';
+import ClassDetailScreen from './screems/ClassDetailScreeen';
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
+
+function RootStack() {
+  return (
+    <Stack.Navigator
+      screenOptions={{
+        headerShown: true,
+        animation: 'slide_from_right',
+      }}
+    >
+      <Stack.Screen options={{ headerShown: false }} name="Home" component={ProfileScreen} />
+      <Stack.Screen options={{ headerTitle: "Volver" }} name="ClassDetail" component={ClassDetailScreen} />
+    </Stack.Navigator>
+  );
+}
 
 const Tab = createBottomTabNavigator();
 
-export default function TabNavigator() {
+ function TabNavigator() {
   return (
     <Tab.Navigator
       screenOptions={{
@@ -22,7 +42,7 @@ export default function TabNavigator() {
 
       <Tab.Screen
         name="Perfil"
-        component={ProfileScreen}
+        component={RootStack}
       />
 
       <Tab.Screen
@@ -30,5 +50,12 @@ export default function TabNavigator() {
         component={SettingsScreen}
       />
     </Tab.Navigator>
+  );
+}
+
+export default function Navigation() {
+  return (
+      <TabNavigator />
+   
   );
 }
